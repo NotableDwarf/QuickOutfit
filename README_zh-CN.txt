@@ -1,0 +1,27 @@
+Quick Outfit 1.0.0 - 天国：拯救 一键换装
+
+按键：
+  F6         穿戴套装 1
+  F7         穿戴套装 2
+  F8         穿戴套装 3
+
+保存套装请按 “~” 键输入控制台命令：
+  qo_save_1  保存当前穿戴到套装 1
+  qo_save_2  保存当前穿戴到套装 2
+  qo_save_3  保存当前穿戴到套装 3
+
+安装：
+  解压下载的文件，并将 zzz_QuickOutfit 文件夹复制到游戏的 Mods 文件夹。
+
+说明：
+  1. 每次读档后先打开一次背包，让 Mod 读取当前装备状态；之后即可使用快捷键。
+  2. 套装会记录具体物品实例 ID 和物品 class；读档后若实例 ID 改变，会尝试按 class 找回同类物品。
+  3. 已丢弃、售出或移到马匹/箱子里的物品会被跳过，并显示缺失数量。
+  4. 换装会卸下当前穿戴，再装备目标套装；不会创建、复制或删除物品。
+  5. 本 Mod 的按键配置基于完整 defaultProfile.xml，并保留现有 F5 Quicksave 绑定。
+  6. 其他同样替换 Libs/Config/defaultProfile.xml 的 Mod 可能产生按键配置冲突。
+
+控制台备用命令：
+  qo_save_1 / qo_save_2 / qo_save_3
+  qo_load_1 / qo_load_2 / qo_load_3
+  qo_debug（将当前识别到的装备状态写入 kcd.log）
