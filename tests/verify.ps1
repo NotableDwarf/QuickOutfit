@@ -36,7 +36,9 @@ if ($lua -cne $packedLua) {
 
 $expectedCommands = @(
   'qo_load_1', 'qo_load_2', 'qo_load_3',
-  'qo_save_1', 'qo_save_2', 'qo_save_3'
+  'qo_load_4', 'qo_load_5', 'qo_load_6', 'qo_load_7', 'qo_load_8', 'qo_load_9', 'qo_load_10',
+  'qo_save_1', 'qo_save_2', 'qo_save_3',
+  'qo_save_4', 'qo_save_5', 'qo_save_6', 'qo_save_7', 'qo_save_8', 'qo_save_9', 'qo_save_10'
 )
 
 foreach ($command in $expectedCommands) {
@@ -44,7 +46,7 @@ foreach ($command in $expectedCommands) {
     throw "Lua command is not registered: $command"
   }
 
-  if ($command -like 'qo_load_*') {
+  if ($command -in @('qo_load_1', 'qo_load_2', 'qo_load_3')) {
     $action = $profile.SelectSingleNode("//action[@name='$command']")
     if ($null -eq $action -or $action.consoleCmd -ne '1') {
       throw "Profile action is missing or invalid: $command"
@@ -63,6 +65,22 @@ foreach ($command in $expectedCommands) {
 
 if ($lua -notmatch [regex]::Escape('System.AddCCommand("qo_debug"')) {
   throw 'Lua debug command is not registered.'
+}
+
+if ($lua -notmatch [regex]::Escape('QuickOutfit.maxSlots = 10')) {
+  throw 'Quick Outfit must expose ten outfit slots.'
+}
+
+foreach ($hotkey in @('f6', 'f7', 'f8')) {
+  if ($profile.SelectSingleNode("//action[@keyboard='$hotkey']") -eq $null) {
+    throw "Expected hotkey action is missing: $hotkey"
+  }
+}
+
+foreach ($slot in 4..10) {
+  if ($profile.SelectSingleNode("//action[contains(@name, 'qo_load_$slot')]") -ne $null) {
+    throw "Outfit slot $slot must not have a hotkey action."
+  }
 }
 
 if ($lua -notmatch [regex]::Escape('local function parseItemInfoArray')) {
@@ -93,6 +111,10 @@ foreach ($forbiddenCall in @(':AddItem(', ':DeleteItem(', ':RemoveAllItems(')) {
 
 if ($manifest.kcd_mod.info.name -ne 'Quick Outfit') {
   throw 'Unexpected mod manifest name.'
+}
+
+if ($manifest.kcd_mod.info.version -ne '1.1.0') {
+  throw 'Unexpected mod version.'
 }
 
 if ($null -ne $manifest.SelectSingleNode('/kcd_mod/supports')) {

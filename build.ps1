@@ -10,12 +10,14 @@ $dataRoot = Join-Path $staging 'Data'
 $pakRoot = Join-Path $root 'build\pak-root'
 $pakPath = Join-Path $dataRoot 'QuickOutfit.pak'
 $zipPath = Join-Path $dataRoot 'QuickOutfit.zip'
+$releaseZipPath = Join-Path $root 'build\zzz_QuickOutfit_v1.1.0.zip'
 
 if (-not (Test-Path -LiteralPath $sourceProfilePak)) {
   throw "A complete defaultProfile.xml source was not found at: $sourceProfilePak"
 }
 
-Remove-Item -LiteralPath (Join-Path $root 'build') -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -LiteralPath $staging -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -LiteralPath $pakRoot -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Path (Join-Path $pakRoot 'Scripts\Startup') -Force | Out-Null
 New-Item -ItemType Directory -Path (Join-Path $pakRoot 'Libs\Config') -Force | Out-Null
 New-Item -ItemType Directory -Path $dataRoot -Force | Out-Null
@@ -41,5 +43,6 @@ $profile = $profile.Replace($marker, $marker + "`r`n" + $actions)
 
 Compress-Archive -Path (Join-Path $pakRoot '*') -DestinationPath $zipPath -CompressionLevel Optimal
 Move-Item -LiteralPath $zipPath -Destination $pakPath
+Compress-Archive -Path $staging -DestinationPath $releaseZipPath -CompressionLevel Optimal -Force
 
 Write-Host "Built mod: $staging"

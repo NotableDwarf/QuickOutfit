@@ -1,14 +1,17 @@
-Quick Outfit 1.0.0 - 天国：拯救 一键换装
+Quick Outfit 1.1.0 - 天国：拯救 一键换装
 
 按键：
   F6         穿戴套装 1
   F7         穿戴套装 2
   F8         穿戴套装 3
 
+套装槽位 4–10 可通过下方控制台命令使用，不绑定快捷键。
+
 保存套装请按 “~” 键输入控制台命令：
   qo_save_1  保存当前穿戴到套装 1
   qo_save_2  保存当前穿戴到套装 2
   qo_save_3  保存当前穿戴到套装 3
+  qo_save_4 … qo_save_10  保存当前穿戴到套装 4–10
 
 安装：
   解压下载的文件，并将 zzz_QuickOutfit 文件夹复制到游戏的 Mods 文件夹。
@@ -24,4 +27,5 @@ Quick Outfit 1.0.0 - 天国：拯救 一键换装
 控制台备用命令：
   qo_save_1 / qo_save_2 / qo_save_3
   qo_load_1 / qo_load_2 / qo_load_3
+  qo_load_4 / qo_load_5 / qo_load_6 / qo_load_7 / qo_load_8 / qo_load_9 / qo_load_10
   qo_debug（将当前识别到的装备状态写入 kcd.log）

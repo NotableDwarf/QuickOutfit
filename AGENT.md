@@ -4,8 +4,8 @@
 
 ## 本地环境与只读边界
 
-- 游戏目录：`D:\Program Files\steam\steamapps\common\KingdomComeDeliverance`。
-- 未经用户明确许可，不修改游戏本体、`Mods`、配置或存档；成品只写入本仓库 `build/`。
+- 游戏目录：`D:\Program Files\steam\steamapps\common\KingdomComeDeliverance`。该目录及其内容可在无需用户指令的情况下自由读取。
+- 未经用户明确许可，不得写入、删除或以其他方式修改游戏目录下的任何内容，包括游戏本体、`Mods`、配置和存档；成品只写入本仓库 `build/`。
 - 当前版本为 1.9.8。`whdlversions.txt` 的构建字符串不能代替日志中的 Mod 版本判定。
 - 优先检查 `kcd.log`：它会明确记录 Mod 启用/禁用、PAK 打开、Lua 初始化和脚本日志。
 

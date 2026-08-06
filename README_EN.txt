@@ -1,14 +1,17 @@
-Quick Outfit 1.0.0 - Kingdom Come: Deliverance Quick Outfit Switching
+Quick Outfit 1.1.0 - Kingdom Come: Deliverance Quick Outfit Switching
 
 Hotkeys:
   F6         Equip Outfit 1
   F7         Equip Outfit 2
   F8         Equip Outfit 3
 
+Outfit slots 4-10 are available through the console commands below and do not have hotkeys.
+
 To save an outfit, open the console with the "~" key and enter:
   qo_save_1  Save current equipment to Outfit 1
   qo_save_2  Save current equipment to Outfit 2
   qo_save_3  Save current equipment to Outfit 3
+  qo_save_4 ... qo_save_10  Save current equipment to Outfit 4-10
 
 Installation:
   Unzip the file you downloaded and copy the zzz_QuickOutfit folder into the game's Mods folder.
@@ -24,4 +27,5 @@ Notes:
 Console fallback commands:
   qo_save_1 / qo_save_2 / qo_save_3
   qo_load_1 / qo_load_2 / qo_load_3
+  qo_load_4 / qo_load_5 / qo_load_6 / qo_load_7 / qo_load_8 / qo_load_9 / qo_load_10
   qo_debug (writes the currently recognized equipment state to kcd.log)

@@ -1,5 +1,6 @@
 QuickOutfit = QuickOutfit or {}
-QuickOutfit.version = "1.0.0"
+QuickOutfit.version = "1.1.0"
+QuickOutfit.maxSlots = 10
 QuickOutfit.slots = QuickOutfit.slots or {}
 QuickOutfit.currentEquipped = QuickOutfit.currentEquipped or {}
 QuickOutfit.equipmentState = QuickOutfit.equipmentState or {}
@@ -296,8 +297,8 @@ end
 
 local function validateSlot(slot)
   slot = tonumber(slot)
-  if slot == nil or slot < 1 or slot > 3 then
-    notify("Outfit slot must be 1, 2, or 3")
+  if slot == nil or slot < 1 or slot > QuickOutfit.maxSlots then
+    notify("Outfit slot must be between 1 and " .. tostring(QuickOutfit.maxSlots))
     return nil
   end
   return slot
@@ -408,7 +409,7 @@ function QuickOutfit.Debug()
       .. tostring(itemId)
       .. " class=" .. tostring(getItemClass(handles[normalizeWuid(itemId)])))
   end
-  for slotIndex = 1, 3 do
+  for slotIndex = 1, QuickOutfit.maxSlots do
     local saved = QuickOutfit.slots[slotIndex]
     local savedCount = 0
     if type(saved) == "table" then
@@ -469,9 +470,23 @@ end
 System.AddCCommand("qo_save_1", "QuickOutfit.Save(1)", "Save equipped items to outfit slot 1")
 System.AddCCommand("qo_save_2", "QuickOutfit.Save(2)", "Save equipped items to outfit slot 2")
 System.AddCCommand("qo_save_3", "QuickOutfit.Save(3)", "Save equipped items to outfit slot 3")
+System.AddCCommand("qo_save_4", "QuickOutfit.Save(4)", "Save equipped items to outfit slot 4")
+System.AddCCommand("qo_save_5", "QuickOutfit.Save(5)", "Save equipped items to outfit slot 5")
+System.AddCCommand("qo_save_6", "QuickOutfit.Save(6)", "Save equipped items to outfit slot 6")
+System.AddCCommand("qo_save_7", "QuickOutfit.Save(7)", "Save equipped items to outfit slot 7")
+System.AddCCommand("qo_save_8", "QuickOutfit.Save(8)", "Save equipped items to outfit slot 8")
+System.AddCCommand("qo_save_9", "QuickOutfit.Save(9)", "Save equipped items to outfit slot 9")
+System.AddCCommand("qo_save_10", "QuickOutfit.Save(10)", "Save equipped items to outfit slot 10")
 System.AddCCommand("qo_load_1", "QuickOutfit.Load(1)", "Equip outfit slot 1")
 System.AddCCommand("qo_load_2", "QuickOutfit.Load(2)", "Equip outfit slot 2")
 System.AddCCommand("qo_load_3", "QuickOutfit.Load(3)", "Equip outfit slot 3")
+System.AddCCommand("qo_load_4", "QuickOutfit.Load(4)", "Equip outfit slot 4")
+System.AddCCommand("qo_load_5", "QuickOutfit.Load(5)", "Equip outfit slot 5")
+System.AddCCommand("qo_load_6", "QuickOutfit.Load(6)", "Equip outfit slot 6")
+System.AddCCommand("qo_load_7", "QuickOutfit.Load(7)", "Equip outfit slot 7")
+System.AddCCommand("qo_load_8", "QuickOutfit.Load(8)", "Equip outfit slot 8")
+System.AddCCommand("qo_load_9", "QuickOutfit.Load(9)", "Equip outfit slot 9")
+System.AddCCommand("qo_load_10", "QuickOutfit.Load(10)", "Equip outfit slot 10")
 System.AddCCommand("qo_debug", "QuickOutfit.Debug()", "Write Quick Outfit state to kcd.log")
 
 QuickOutfit.TryInstallSaveHooks()
