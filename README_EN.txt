@@ -28,4 +28,4 @@ Console fallback commands:
   qo_save_1 / qo_save_2 / qo_save_3
   qo_load_1 / qo_load_2 / qo_load_3
   qo_load_4 / qo_load_5 / qo_load_6 / qo_load_7 / qo_load_8 / qo_load_9 / qo_load_10
-  qo_debug (writes the currently recognized equipment state to kcd.log)
+  qo_debug (writes the currently recognized equipment state to kcd.log), if you find bugs, you should run this cmd and attach the log file when you feedback. 

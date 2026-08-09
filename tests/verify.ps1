@@ -55,10 +55,15 @@ foreach ($command in $expectedCommands) {
     if ($action.noModifiers -ne '1') {
       throw "Load action must reject modified key presses: $command"
     }
+  } elseif ($command -in @('qo_save_1', 'qo_save_2', 'qo_save_3')) {
+    $action = $profile.SelectSingleNode("//action[@name='$command']")
+    if ($null -eq $action -or $action.consoleCmd -ne '1') {
+      throw "Save hotkey action is missing or invalid: $command"
+    }
   } else {
     $action = $profile.SelectSingleNode("//action[@name='$command']")
     if ($null -ne $action) {
-      throw "Save commands should not have default hotkeys: $command"
+      throw "Slots 4-10 must not have default hotkeys: $command"
     }
   }
 }
@@ -74,6 +79,13 @@ if ($lua -notmatch [regex]::Escape('QuickOutfit.maxSlots = 10')) {
 foreach ($hotkey in @('f6', 'f7', 'f8')) {
   if ($profile.SelectSingleNode("//action[@keyboard='$hotkey']") -eq $null) {
     throw "Expected hotkey action is missing: $hotkey"
+  }
+}
+
+foreach ($slot in 1..3) {
+  $action = $profile.SelectSingleNode("//action[@name='qo_save_$slot']")
+  if ($action.keyboard -ne "shift f$($slot + 5)") {
+    throw "Save hotkey is incorrect for slot $slot"
   }
 }
 

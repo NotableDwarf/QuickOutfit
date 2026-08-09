@@ -28,4 +28,4 @@ Quick Outfit 1.1.0 - 天国：拯救 一键换装
   qo_save_1 / qo_save_2 / qo_save_3
   qo_load_1 / qo_load_2 / qo_load_3
   qo_load_4 / qo_load_5 / qo_load_6 / qo_load_7 / qo_load_8 / qo_load_9 / qo_load_10
-  qo_debug（将当前识别到的装备状态写入 kcd.log）
+  qo_debug（将当前识别到的装备状态写入 kcd.log）， 如果你发现了漏洞，你应该运行这个命令，并在反馈时附上 kcd.log。
