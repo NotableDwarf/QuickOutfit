@@ -1,5 +1,5 @@
 QuickOutfit = QuickOutfit or {}
-QuickOutfit.version = "1.1.0"
+QuickOutfit.version = "@VERSION@"
 QuickOutfit.maxSlots = 10
 QuickOutfit.slots = QuickOutfit.slots or {}
 QuickOutfit.currentEquipped = QuickOutfit.currentEquipped or {}

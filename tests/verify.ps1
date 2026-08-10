@@ -1,10 +1,29 @@
+param(
+  [string]$Variant = 'standard'
+)
+
 $ErrorActionPreference = 'Stop'
 
 $root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
-$modRoot = Join-Path $root 'build\zzz_QuickOutfit'
+$variantRoot = Join-Path $root "variants\$Variant"
+$variantConfigPath = Join-Path $variantRoot 'variant.psd1'
+if (-not (Test-Path -LiteralPath $variantConfigPath)) {
+  throw "Unknown variant: $Variant"
+}
+$variantConfig = & ([scriptblock]::Create((Get-Content -LiteralPath $variantConfigPath -Raw -Encoding UTF8)))
+if ($variantConfig -isnot [hashtable]) {
+  throw "Variant metadata must evaluate to a hashtable: $variantConfigPath"
+}
+$modRoot = Join-Path $root "build\$Variant\zzz_QuickOutfit"
 $pakPath = Join-Path $modRoot 'Data\QuickOutfit.pak'
 $luaSource = Join-Path $root 'src\Scripts\Startup\quick_outfit.lua'
+$versionPath = Join-Path $root 'VERSION.txt'
 $verifyRoot = Join-Path $env:TEMP 'quick-outfit-verify'
+
+$version = (Get-Content -LiteralPath $versionPath -Raw -Encoding UTF8).Trim()
+if ($version -notmatch '^\d+\.\d+\.\d+$') {
+  throw "VERSION must use major.minor.patch format: $version"
+}
 
 if (-not (Test-Path -LiteralPath $pakPath)) {
   throw "Build output not found. Run .\build.ps1 first."
@@ -25,13 +44,18 @@ foreach ($requiredPath in @($profilePath, $packedLuaPath, (Join-Path $modRoot 'm
   }
 }
 
-[xml]$profile = Get-Content -LiteralPath $profilePath -Raw
-[xml]$manifest = Get-Content -LiteralPath (Join-Path $modRoot 'mod.manifest') -Raw
-$lua = Get-Content -LiteralPath $luaSource -Raw
-$packedLua = Get-Content -LiteralPath $packedLuaPath -Raw
+[xml]$profile = Get-Content -LiteralPath $profilePath -Raw -Encoding UTF8
+[xml]$manifest = Get-Content -LiteralPath (Join-Path $modRoot 'mod.manifest') -Raw -Encoding UTF8
+$luaTemplate = Get-Content -LiteralPath $luaSource -Raw -Encoding UTF8
+$packedLua = Get-Content -LiteralPath $packedLuaPath -Raw -Encoding UTF8
+$lua = $luaTemplate.Replace('@VERSION@', $version)
 
 if ($lua -cne $packedLua) {
-  throw 'Packed Lua does not match the source Lua.'
+  throw 'Packed Lua does not match the version-expanded source Lua.'
+}
+
+if ($luaTemplate -notmatch [regex]::Escape('@VERSION@')) {
+  throw 'Lua source must use the version placeholder.'
 }
 
 $expectedCommands = @(
@@ -46,25 +70,16 @@ foreach ($command in $expectedCommands) {
     throw "Lua command is not registered: $command"
   }
 
-  if ($command -in @('qo_load_1', 'qo_load_2', 'qo_load_3')) {
-    $action = $profile.SelectSingleNode("//action[@name='$command']")
-    if ($null -eq $action -or $action.consoleCmd -ne '1') {
-      throw "Profile action is missing or invalid: $command"
-    }
-
-    if ($action.noModifiers -ne '1') {
-      throw "Load action must reject modified key presses: $command"
-    }
-  } elseif ($command -in @('qo_save_1', 'qo_save_2', 'qo_save_3')) {
-    $action = $profile.SelectSingleNode("//action[@name='$command']")
-    if ($null -eq $action -or $action.consoleCmd -ne '1') {
-      throw "Save hotkey action is missing or invalid: $command"
-    }
-  } else {
-    $action = $profile.SelectSingleNode("//action[@name='$command']")
+  $action = $profile.SelectSingleNode("//action[@name='$command']")
+  $expectedKey = $variantConfig.ExpectedActions[$command]
+  if ($null -eq $expectedKey) {
     if ($null -ne $action) {
-      throw "Slots 4-10 must not have default hotkeys: $command"
+      throw "Unexpected hotkey action for variant ${Variant}: $command"
     }
+  } elseif ($null -eq $action -or $action.consoleCmd -ne '1' -or $action.keyboard -ne $expectedKey) {
+    throw "Hotkey action is missing or invalid for variant ${Variant}: $command"
+  } elseif ($action.noModifiers -ne '1') {
+    throw "Hotkey action must reject modified key presses: $command"
   }
 }
 
@@ -76,23 +91,9 @@ if ($lua -notmatch [regex]::Escape('QuickOutfit.maxSlots = 10')) {
   throw 'Quick Outfit must expose ten outfit slots.'
 }
 
-foreach ($hotkey in @('f6', 'f7', 'f8')) {
-  if ($profile.SelectSingleNode("//action[@keyboard='$hotkey']") -eq $null) {
-    throw "Expected hotkey action is missing: $hotkey"
-  }
-}
-
-foreach ($slot in 1..3) {
-  $action = $profile.SelectSingleNode("//action[@name='qo_save_$slot']")
-  if ($action.keyboard -ne "shift f$($slot + 5)") {
-    throw "Save hotkey is incorrect for slot $slot"
-  }
-}
-
-foreach ($slot in 4..10) {
-  if ($profile.SelectSingleNode("//action[contains(@name, 'qo_load_$slot')]") -ne $null) {
-    throw "Outfit slot $slot must not have a hotkey action."
-  }
+$profileActions = @($profile.SelectNodes("//action[starts-with(@name, 'qo_')]") | ForEach-Object { $_.name })
+if ($profileActions.Count -ne $variantConfig.ExpectedActions.Count) {
+  throw "Unexpected number of Quick Outfit hotkey actions for variant $Variant"
 }
 
 if ($lua -notmatch [regex]::Escape('local function parseItemInfoArray')) {
@@ -121,12 +122,30 @@ foreach ($forbiddenCall in @(':AddItem(', ':DeleteItem(', ':RemoveAllItems(')) {
   }
 }
 
-if ($manifest.kcd_mod.info.name -ne 'Quick Outfit') {
+if ($manifest.kcd_mod.info.name -ne "Quick Outfit - $($variantConfig.DisplayNameEn)") {
   throw 'Unexpected mod manifest name.'
 }
 
-if ($manifest.kcd_mod.info.version -ne '1.1.0') {
-  throw 'Unexpected mod version.'
+if ($manifest.kcd_mod.info.version -ne $version) {
+  throw "Unexpected mod version: $($manifest.kcd_mod.info.version)"
+}
+
+foreach ($readmePath in @(
+  (Join-Path $modRoot 'README_EN.txt'),
+  (Join-Path $modRoot 'README_zh-CN.txt')
+)) {
+  $readme = Get-Content -LiteralPath $readmePath -Raw -Encoding UTF8
+  if ($readme -notmatch [regex]::Escape("Quick Outfit $version")) {
+    throw "README version is missing: $readmePath"
+  }
+  if ($readme -match [regex]::Escape('@VERSION@')) {
+    throw "README version placeholder was not expanded: $readmePath"
+  }
+}
+
+$releaseZipPath = Join-Path $root "build\Quick Outfit Presets V$version - $Variant.zip"
+if (-not (Test-Path -LiteralPath $releaseZipPath)) {
+  throw "Versioned release archive is missing: $releaseZipPath"
 }
 
 if ($null -ne $manifest.SelectSingleNode('/kcd_mod/supports')) {

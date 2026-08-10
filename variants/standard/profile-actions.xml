@@ -2,4 +2,5 @@
 		<action consoleCmd="1" keyboard="f6" name="qo_load_1" noModifiers="1" onPress="1" />
 		<action consoleCmd="1" keyboard="f7" name="qo_load_2" noModifiers="1" onPress="1" />
 		<action consoleCmd="1" keyboard="f8" name="qo_load_3" noModifiers="1" onPress="1" />
-		<action consoleCmd="1" keyboard="shift f6" name="qo_save_1" onPress="1" />
+		<action consoleCmd="1" keyboard="f9" name="qo_load_4" noModifiers="1" onPress="1" />
+		<action consoleCmd="1" keyboard="f10" name="qo_load_5" noModifiers="1" onPress="1" />

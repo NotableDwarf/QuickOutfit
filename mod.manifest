@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <kcd_mod>
   <info>
-    <name>Quick Outfit</name>
-    <description>Save and equip three player outfit presets with hotkeys.</description>
+    <name>Quick Outfit - @VARIANT_NAME_EN@</name>
+    <description>Save and equip player outfit presets with the @VARIANT_NAME_EN@ key layout.</description>
     <author>ColorlessGreen67</author>
-    <version>1.1.0</version>
+    <version>@VERSION@</version>
     <created_on>2026-07-13</created_on>
     <dependencies></dependencies>
   </info>
