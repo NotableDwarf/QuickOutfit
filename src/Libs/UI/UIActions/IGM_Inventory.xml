@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<Graph Group="IGM_Actions">
+  <Nodes>
+    <Node Id="75" Class="UI:Functions:InventoryAction:GetInventoryItems" pos="-470,880,0" flags="0">
+      <Inputs InventoryOwnerId="0" />
+    </Node>
+    <Node Id="82" Name="Inventory_Items_Communication" Class="_commentbox" pos="-910,410,0" flags="0">
+      <Inputs TextSize="1" DisplayFilled="1" DisplayBox="1" SortPriority="16" />
+      <ResizeBorder X="0" Y="0" Width="1750" Height="1710" />
+      <NodeSize Width="1750" Height="1737.876" />
+      <Color r="0.5" g="0.5" b="0.5" />
+      <Author author="" />
+    </Node>
+    <Node Id="83" Class="UI:Events:Inventory:GetInventoryItems" pos="-770,870,0" flags="0">
+      <Inputs instanceID="-1" Port="-1" Idx="" />
+    </Node>
+    <Node Id="110" Class="UI:Events:Inventory:OnDropItem" pos="-760,1430,0" flags="0">
+      <Inputs instanceID="-1" Port="-1" Idx="" />
+    </Node>
+    <Node Id="113" Class="UI:Functions:Inventory:RemoveItem" pos="500,1150,0" flags="0">
+      <Inputs instanceID="-1" InventoryId="0" ItemId="0" />
+    </Node>
+    <Node Id="114" Class="UI:Functions:InventoryAction:WatchInventory" pos="-440,740,0" flags="0">
+      <Inputs InventoryOwnerId="0" Enable="0" />
+    </Node>
+    <Node Id="115" Class="UI:Events:Inventory:WatchInventory" pos="-760,720,0" flags="0">
+      <Inputs instanceID="-1" Port="-1" Idx="" />
+    </Node>
+    <Node Id="116" Class="UI:Events:InventoryActions:OnItemAdded" pos="190,1040,0" flags="0">
+      <Inputs Port="-1" Idx="" />
+    </Node>
+    <Node Id="120" Class="UI:Functions:InventoryAction:DropItem" pos="-430,1440,0" flags="0">
+      <Inputs ItemId="0" Count="0" />
+    </Node>
+    <Node Id="121" Class="UI:Functions:InventoryAction:UseItem" pos="-440,1310,0" flags="0">
+      <Inputs InventoryOwnerId="0" ItemId="0" Amount="0" BodyPartId="0" />
+    </Node>
+    <Node Id="179" Class="UI:Events:MenuEvents:OnCloseInventory" pos="700,-20,0" flags="0">
+      <Inputs Port="-1" Idx="" />
+    </Node>
+    <Node Id="182" Class="UI:Action:Control" pos="120,20,0" flags="0">
+      <Inputs uiActions_UIAction="IGM_Shop" Strict="0" Args="" />
+    </Node>
+    <Node Id="183" Class="UI:Action:Control" pos="120,-110,0" flags="0">
+      <Inputs uiActions_UIAction="IGM_Player" Strict="0" Args="" />
+    </Node>
+    <Node Id="184" Class="UI:Action:Start" pos="-860,-150,0" flags="0">
+      <Inputs UseAsState="1" />
+    </Node>
+    <Node Id="190" Class="UI:Display:Display" pos="-540,-380,0" flags="0">
+      <Inputs uiElements_Element="Inventory" instanceID="-1" />
+    </Node>
+    <Node Id="194" Class="UI:Functions:Inventory:InitInventory" pos="-110,-290,0" flags="0">
+      <Inputs instanceID="-1" ModeId="0" InventoryId="" SelectedId="0" PreselectedItemId="0" InputId="0" PlayerId="0" PlayerDummyId="0" OtherId="0" OtherDummyId="0" DogId="0" />
+    </Node>
+    <Node Id="195" Class="UI:Util:FromArray" pos="-830,-40,0" flags="0" InHideMask="1" OutHideMask="31">
+      <Inputs Array="" />
+    </Node>
+    <Node Id="196" Name="Close_Inventory" Class="_commentbox" pos="650,-590,0" flags="0">
+      <Inputs TextSize="1" DisplayFilled="1" DisplayBox="1" SortPriority="16" />
+      <ResizeBorder X="0" Y="0" Width="980" Height="970" />
+      <NodeSize Width="980" Height="997.87598" />
+      <Color r="0.5" g="0.5" b="0.5" />
+      <Author author="" />
+    </Node>
+    <Node Id="198" Class="UI:Display:UIElementListener" pos="730,-480,0" flags="0">
+      <Inputs uiElements_Element="Inventory" instanceID="-1" />
+    </Node>
+    <Node Id="199" Class="UI:Action:End" pos="1470,-400,0" flags="0">
+      <Inputs UseAsState="1" Args="" />
+    </Node>
+    <Node Id="206" Class="UI:Variable:Array" pos="340,860,0" flags="0">
+      <Inputs uiArrays_Array="Inventory:itemInfoEx" instanceID="-1" Value="" />
+    </Node>
+    <Node Id="213" Name="From_UI" Class="_comment" pos="-590,680,0" flags="0" />
+    <Node Id="214" Name="To_UI" Class="_comment" pos="220,550,0" flags="0" />
+    <Node Id="216" Class="UI:Functions:Inventory:AddItem" pos="500,1030,0" flags="0">
+      <Inputs instanceID="-1" InventoryId="0" ItemId="0" />
+    </Node>
+    <Node Id="217" Class="UI:Events:InventoryActions:OnGetInventoryItems" pos="-30,590,0" flags="0">
+      <Inputs Port="-1" Idx="" />
+    </Node>
+    <Node Id="218" Class="UI:Variable:Array" pos="360,480,0" flags="0">
+      <Inputs uiArrays_Array="Inventory:items" instanceID="-1" Value="" />
+    </Node>
+    <Node Id="234" Class="UI:Events:Inventory:OnItemMove" pos="-790,1660,0" flags="0">
+      <Inputs instanceID="-1" Port="-1" Idx="" />
+    </Node>
+    <Node Id="235" Class="UI:Functions:InventoryAction:OnItemMove" pos="-460,1660,0" flags="0">
+      <Inputs FromId="0" ToId="0" ItemId="0" Count="0" />
+    </Node>
+    <Node Id="236" Class="UI:Events:Inventory:TryItem" pos="-760,1820,0" flags="0">
+      <Inputs instanceID="-1" Port="-1" Idx="" />
+    </Node>
+    <Node Id="237" Class="UI:Functions:InventoryAction:OnTryItem" pos="-460,1790,0" flags="0">
+      <Inputs Equip="0" ItemId="" Preview="0" />
+    </Node>
+    <Node Id="297" Class="Actor:ActionFilter" pos="550,1300,0" flags="0">
+      <Inputs entityId="0" Filter="only_menu" />
+    </Node>
+    <Node Id="310" Class="Actor:ActionFilter" pos="2350,-330,0" flags="0">
+      <Inputs entityId="0" Filter="only_ui" />
+    </Node>
+    <Node Id="475" Class="UI:Display:Config" pos="280,-500,0" flags="0">
+      <Inputs uiElements_Element="Inventory" instanceID="-1" cursor="1" mouseEvents="1" keyEvents="0" consoleMouse="1" consoleCursor="0" controllerInput="1" eventsExclusive="1" fixedProjDepth="0" forceNoUnload="0" alpha="0" depth="0" layer="20" />
+    </Node>
+    <Node Id="500" Name="Event_handling" Class="_commentbox" pos="890,730,0" flags="0">
+      <Inputs TextSize="1" DisplayFilled="1" DisplayBox="1" SortPriority="16" />
+      <ResizeBorder X="0" Y="0" Width="680" Height="170" />
+      <NodeSize Width="680" Height="197.87598" />
+      <Color r="0.5" g="0.5" b="0.5" />
+      <Author author="" />
+    </Node>
+    <Node Id="501" Class="UI:Events:Inventory:OnSound" pos="920,780,0" flags="0">
+      <Inputs instanceID="-1" Port="-1" Idx="" />
+    </Node>
+    <Node Id="520" Class="UI:Functions:ActionHints:GetActionsButtons" pos="1230,480,0" flags="0">
+      <Inputs ActionMapName="" actions="" RequestId="" />
+    </Node>
+    <Node Id="521" Class="UI:Events:ActionHints:OnSetActionsButtons" pos="900,600,0" flags="0">
+      <Inputs Port="-1" Idx="" />
+    </Node>
+    <Node Id="559" Class="UI:Events:InventoryActions:OnItemRemoved" pos="180,1150,0" flags="0">
+      <Inputs Port="-1" Idx="" />
+    </Node>
+    <Node Id="562" Class="UI:Functions:MenuEvents:OnClosedInventory" pos="1100,-490,0" flags="0">
+      <Inputs />
+    </Node>
+    <Node Id="564" Class="Debug:ConsoleVariable" pos="-550,230,0" flags="0">
+      <Inputs CVar="wh_ui_InputDevice" Value="" />
+    </Node>
+    <Node Id="571" Class="Math:Equal" pos="-140,50,0" flags="0">
+      <Inputs A="0" B="6" />
+    </Node>
+    <Node Id="578" Class="Math:Less" pos="-140,-40,0" flags="0">
+      <Inputs A="0" B="2" />
+    </Node>
+    <Node Id="580" Class="UI:Functions:InventoryAction:OnShowSkipTime" pos="-450,1960,0" flags="0">
+      <Inputs />
+    </Node>
+    <Node Id="581" Class="UI:Events:Inventory:RequestShowSkipTime" pos="-780,1950,0" flags="0">
+      <Inputs instanceID="-1" Port="-1" Idx="" />
+    </Node>
+    <Node Id="590" Class="UI:Events:Inventory:OnDialog" pos="10,1320,0" flags="0">
+      <Inputs instanceID="-1" Port="-1" Idx="" />
+    </Node>
+    <Node Id="592" Class="Logic:Condition" pos="320,1310,0" flags="0">
+      <Inputs Condition="0" />
+    </Node>
+    <Node Id="594" Class="UI:Display:Display" pos="1080,-90,0" flags="0">
+      <Inputs uiElements_Element="Inventory" instanceID="-1" />
+    </Node>
+    <Node Id="597" Class="UI:Display:Display" pos="1080,150,0" flags="0">
+      <Inputs uiElements_Element="Inventory" instanceID="-1" />
+    </Node>
+    <Node Id="598" Class="UI:Events:MenuEvents:OnRequestCloseInventory" pos="690,210,0" flags="0">
+      <Inputs Port="-1" Idx="" />
+    </Node>
+    <Node Id="599" Class="Audio:Trigger" pos="1460,780,0" flags="0">
+      <Inputs entityId="0" audioTrigger_PlayTrigger="" audioTrigger_StopTrigger="do_nothing" />
+    </Node>
+    <Node Id="600" Class="UI:Events:Inventory:OnHelpBarButtonSet" pos="900,480,0" flags="0">
+      <Inputs instanceID="-1" Port="-1" Idx="" />
+    </Node>
+    <Node Id="601" Class="UI:Functions:Inventory:SetHelpBarButtons" pos="1230,600,0" flags="0">
+      <Inputs instanceID="-1" Controls="" Actions="" QueryId="" />
+    </Node>
+    <Node Id="602" Name="HelpBarButton" Class="_commentbox" pos="890,410,0" flags="0">
+      <Inputs TextSize="1" DisplayFilled="1" DisplayBox="1" SortPriority="16" />
+      <ResizeBorder X="0" Y="0" Width="680" Height="290" />
+      <NodeSize Width="680" Height="317.87598" />
+      <Color r="0.5" g="0.5" b="0.5" />
+      <Author author="" />
+    </Node>
+    <Node Id="603" Class="UI:Util:FromArray" pos="-830,90,0" flags="0" OutHideMask="1">
+      <Inputs Array="" />
+    </Node>
+    <Node Id="604" Class="UI:Events:Inventory:OnUseItem" pos="-770,1290,0" flags="0">
+      <Inputs instanceID="-1" Port="-1" Idx="" />
+    </Node>
+    <Node Id="605" Class="UI:Functions:Inventory:FillItemInfoAll" pos="610,730,0" flags="0">
+      <Inputs instanceID="-1" InventoryId="" />
+    </Node>
+    <Node Id="606" Class="UI:Events:Inventory:RequestItemInfoAll" pos="-770,970,0" flags="0">
+      <Inputs instanceID="-1" Port="-1" Idx="" />
+    </Node>
+    <Node Id="607" Class="UI:Functions:InventoryAction:RequestItemInfoAll" pos="-470,990,0" flags="0">
+      <Inputs InventoryOwnerId="" ItemIds="" />
+    </Node>
+    <Node Id="608" Class="UI:Functions:Inventory:FillInventoryAll" pos="600,570,0" flags="0">
+      <Inputs instanceID="-1" InventoryId="" />
+    </Node>
+    <Node Id="609" Class="UI:Events:InventoryActions:OnItemInfoAll" pos="20,740,0" flags="0">
+      <Inputs Port="-1" Idx="" />
+    </Node>
+    <Node Id="610" Class="UI:Variable:Array" pos="340,700,0" flags="0">
+      <Inputs uiArrays_Array="Inventory:itemInfo" instanceID="-1" Value="" />
+    </Node>
+    <Node Id="611" Class="UI:Events:Inventory:RequestItemInfoExAll" pos="-790,1110,0" flags="0">
+      <Inputs instanceID="-1" Port="-1" Idx="" />
+    </Node>
+    <Node Id="612" Class="UI:Functions:InventoryAction:RequestItemInfoExAll" pos="-470,1110,0" flags="0">
+      <Inputs InventoryOwnerId="" ItemIds="" />
+    </Node>
+    <Node Id="613" Class="UI:Functions:Inventory:FillItemInfoExAll" pos="640,910,0" flags="0">
+      <Inputs instanceID="-1" InventoryId="" />
+    </Node>
+    <Node Id="614" Class="UI:Events:InventoryActions:OnItemInfoExAll" pos="0,910,0" flags="0">
+      <Inputs Port="-1" Idx="" />
+    </Node>
+    <Node Id="615" Class="UI:Events:Inventory:CombineItems" pos="60,1880,0" flags="0">
+      <Inputs instanceID="-1" Port="-1" Idx="" />
+    </Node>
+    <Node Id="616" Class="UI:Functions:InventoryAction:CombineItems" pos="410,1890,0" flags="0">
+      <Inputs SourceInventoryId="" SourceItemId="" TargetInventoryId="" TargetItemId="" />
+    </Node>
+    <Node Id="643" Name="Update_inputId" Class="_commentbox" pos="890,940,0" flags="0">
+      <Inputs TextSize="1" DisplayFilled="1" DisplayBox="1" SortPriority="16" />
+      <ResizeBorder X="0" Y="0" Width="820" Height="200" />
+      <NodeSize Width="820" Height="227.39066" />
+      <Color r="0.5" g="0.5" b="0.5" />
+      <Author author="" />
+    </Node>
+    <Node Id="661" Class="UI:Functions:Inventory:AddReputation" pos="490,2540,0" flags="0">
+      <Inputs instanceID="-1" Name="" IconId="0" uiName="" uiInfo="" wanted="0" reputation="0" labelX="0" labelY="0" subClass="" />
+    </Node>
+    <Node Id="662" Class="UI:Events:Map:AddReputation" pos="170,2550,0" flags="0">
+      <Inputs Port="-1" Idx="" />
+    </Node>
+    <Node Id="663" Class="UI:Events:Inventory:GetReputations" pos="180,2450,0" flags="0">
+      <Inputs instanceID="-1" Port="-1" Idx="" />
+    </Node>
+    <Node Id="664" Class="UI:Functions:Map:SendReputations" pos="490,2460,0" flags="0">
+      <Inputs />
+    </Node>
+    <Node Id="665" Name="Inventory_elements_controller" Class="_commentbox" pos="-910,2150,0" flags="0">
+      <Inputs TextSize="1" DisplayFilled="1" DisplayBox="1" SortPriority="16" />
+      <ResizeBorder X="0" Y="0" Width="1750" Height="180" />
+      <NodeSize Width="1750" Height="207.87598" />
+      <Color r="0.5" g="0.5" b="0.5" />
+      <Author author="" />
+    </Node>
+    <Node Id="666" Class="UI:Events:InventoryElements:ShowInfoDialog" pos="-830,2260,0" flags="0">
+      <Inputs Port="-1" Idx="" />
+    </Node>
+    <Node Id="667" Class="UI:Functions:Inventory:ShowInfoDialog" pos="-420,2260,0" flags="0">
+      <Inputs instanceID="-1" Msg="" />
+    </Node>
+    <Node Id="682" Class="Math:Equal" pos="-140,130,0" flags="0">
+      <Inputs A="0" B="11" />
+    </Node>
+    <Node Id="683" Class="UI:Action:Control" pos="120,140,0" flags="0">
+      <Inputs uiActions_UIAction="IGM_Repair" Strict="0" Args="" />
+    </Node>
+    <Node Id="684" Class="UI:Functions:InventoryAction:GetCombinableItems" pos="400,1450,0" flags="0">
+      <Inputs SourceInventoryId="" SourceItemId="" TargetInventoryId="" />
+    </Node>
+    <Node Id="685" Class="UI:Events:Inventory:GetCombinableItems" pos="50,1450,0" flags="0">
+      <Inputs instanceID="-1" Port="-1" Idx="" />
+    </Node>
+    <Node Id="686" Name="SendItemCombinations_directly" Class="_comment" pos="400,1560,0" flags="0" />
+    <Node Id="687" Name="Reputations" Class="_commentbox" pos="50,2390,0" flags="0">
+      <Inputs TextSize="1" DisplayFilled="1" DisplayBox="1" SortPriority="16" />
+      <ResizeBorder X="0" Y="0" Width="790" Height="360" />
+      <NodeSize Width="790" Height="388.0769" />
+      <Color r="0.5" g="0.5" b="0.5" />
+      <Author author="" />
+    </Node>
+    <Node Id="688" Class="UI:Functions:Inventory:SendItemCombinations" pos="610,1760,0" flags="0">
+      <Inputs instanceID="-1" sourceInv="" sourceItemId="" />
+    </Node>
+    <Node Id="690" Class="UI:Events:InventoryActions:OnItemCombinations" pos="-70,1710,0" flags="0">
+      <Inputs Port="-1" Idx="" />
+    </Node>
+    <Node Id="691" Class="UI:Variable:Array" pos="270,1630,0" flags="0">
+      <Inputs uiArrays_Array="Inventory:itemInfo" instanceID="-1" Value="" />
+    </Node>
+    <Node Id="693" Class="UI:Events:Inventory:QuestDeliveryCheckout" pos="-780,2040,0" flags="0">
+      <Inputs instanceID="-1" Port="-1" Idx="" />
+    </Node>
+    <Node Id="694" Class="UI:Functions:InventoryAction:QuestDeliveryCheckout" pos="-450,2040,0" flags="0">
+      <Inputs />
+    </Node>
+    <Node Id="695" Class="UI:Functions:MenuEvents:OnOpenedInventory" pos="206,-174,0" flags="0">
+      <Inputs />
+    </Node>
+    <Node Id="696" Class="UI:Events:InventoryActions:OnQuestDeliveryDetails" pos="0,2050,0" flags="0">
+      <Inputs Port="-1" Idx="" />
+    </Node>
+    <Node Id="697" Class="UI:Functions:Inventory:SetQuestDeliveryText" pos="420,2030,0" flags="0">
+      <Inputs instanceID="-1" array="" />
+    </Node>
+    <Node Id="698" Class="Actor:ActionFilter" pos="2350,-440,0" flags="0">
+      <Inputs entityId="0" Filter="only_map" />
+    </Node>
+    <Node Id="699" Class="UI:Events:Inventory:openFullscreenMap" pos="1720,-500,0" flags="0">
+      <Inputs instanceID="-1" Port="-1" Idx="" />
+    </Node>
+    <Node Id="700" Class="UI:Events:Inventory:closeFullscreenMap" pos="1710,-310,0" flags="0">
+      <Inputs instanceID="-1" Port="-1" Idx="" />
+    </Node>
+    <Node Id="701" Class="Actor:ActionFilter" pos="-100,-530,0" flags="0">
+      <Inputs entityId="0" Filter="only_ui" />
+    </Node>
+    <Node Id="702" Class="UI:Functions:Inventory:SetInputId" pos="1350,1030,0" flags="0">
+      <Inputs instanceID="-1" InputId="0" />
+    </Node>
+    <Node Id="841" Class="UI:Events:ActionHints:OnInputDeviceChanged" pos="1000,1030,0" flags="0">
+      <Inputs Port="-1" Idx="" />
+    </Node>
+    <Node Id="842" Class="Time:FrameDelay" pos="1420,-490,0" flags="0">
+      <Inputs WaitForRender="1" />
+    </Node>
+    <Node Id="856" Class="RPG:ActorValueGetter" pos="-1650,750,0" flags="0">
+      <Inputs entityId="0" ValueName="" />
+    </Node>
+    <Node Id="858" Class="RPG:ActorValueListener" pos="-1960,760,0" flags="0">
+      <Inputs entityId="0" ValueName="cap" Enabled="0" />
+    </Node>
+    <Node Id="875" Class="UI:Functions:Inventory:SetInventoryStat" pos="-1310,750,0" flags="0">
+      <Inputs instanceID="-1" EntityId="0" Stat="0" Value="0" />
+    </Node>
+    <Node Id="877" Class="UI:Events:Inventory:WatchHorseCapacity" pos="-2300,750,0" flags="0">
+      <Inputs instanceID="-1" Port="-1" Idx="" />
+    </Node>
+    <Node Id="878" Class="RPG:ActorValueGetter" pos="-1650,500,0" flags="0">
+      <Inputs entityId="0" ValueName="" />
+    </Node>
+    <Node Id="880" Class="RPG:ActorValueListener" pos="-1950,500,0" flags="0">
+      <Inputs entityId="0" ValueName="cap" Enabled="0" />
+    </Node>
+    <Node Id="882" Class="UI:Functions:Inventory:SetInventoryStat" pos="-1300,490,0" flags="0">
+      <Inputs instanceID="-1" EntityId="0" Stat="0" Value="0" />
+    </Node>
+    <Node Id="885" Class="UI:Events:Inventory:WatchPlayerCapacity" pos="-2300,490,0" flags="0">
+      <Inputs instanceID="-1" Port="-1" Idx="" />
+    </Node>
+    <Node Id="886" Name="Inventory_Capacity" Class="_commentbox" pos="-2360,410,0" flags="0">
+      <Inputs TextSize="1" DisplayFilled="1" DisplayBox="1" SortPriority="16" />
+      <ResizeBorder X="0" Y="0" Width="1410" Height="850" />
+      <NodeSize Width="1410" Height="877.87598" />
+      <Color r="0.5" g="0.5" b="0.5" />
+      <Author author="" />
+    </Node>
+    <Node Id="888" Class="RPG:ActorValueGetter" pos="-1650,1000,0" flags="0">
+      <Inputs entityId="0" ValueName="caw" />
+    </Node>
+    <Node Id="889" Class="UI:Functions:Inventory:SetInventoryStat" pos="-1330,1000,0" flags="0">
+      <Inputs instanceID="-1" EntityId="0" Stat="caw" Value="0" />
+    </Node>
+    <Node Id="890" Class="UI:Events:Inventory:RequestSoulCaw" pos="-1990,1000,0" flags="0">
+      <Inputs instanceID="-1" Port="-1" Idx="" />
+    </Node>
+    <Node Id="891" Class="Game:GetGameMode" pos="-510,-550,0" flags="0">
+      <Inputs />
+    </Node>
+    <Node Id="892" Class="UI:Functions:Inventory:SetGameMode" pos="-510,-500,0" flags="0">
+      <Inputs instanceID="-1" Mode="0" />
+    </Node>
+    <Node Id="893" Class="UI:Util:FromArray" pos="-830,220,0" flags="0" OutHideMask="33">
+      <Inputs Array="" />
+    </Node>
+    <Node Id="894" Class="Time:FrameDelay" pos="-180,-360,0" flags="0">
+      <Inputs WaitForRender="0" />
+    </Node>
+    <Node Id="895" Class="Game:GetLevelId" pos="-110,-610,0" flags="0">
+      <Inputs />
+    </Node>
+    <Node Id="896" Class="UI:Functions:Inventory:SetGameLevel" pos="100,-630,0" flags="0">
+      <Inputs instanceID="-1" Level="0" />
+    </Node>
+    <Node Id="897" Class="Player:GetGender" pos="-110,-730,0" flags="0">
+      <Inputs />
+    </Node>
+    <Node Id="898" Class="UI:Functions:Inventory:SetGameDude" pos="100,-730,0" flags="0">
+      <Inputs instanceID="-1" Dude="0" />
+    </Node>
+      <Node Id="10001" Class="UI:Variable:Array" pos="920,700,0" flags="0">
+      <Inputs uiArrays_Array="Inventory:outfitTags" instanceID="-1" Value="" />
+    </Node>
+  </Nodes>
+  <Edges>
+    <Edge nodeIn="75" nodeOut="83" portIn="InventoryOwnerId" portOut="InventoryId" enabled="1" />
+    <Edge nodeIn="75" nodeOut="83" portIn="send" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="120" nodeOut="110" portIn="Count" portOut="Count" enabled="1" />
+    <Edge nodeIn="120" nodeOut="110" portIn="ItemId" portOut="ItemId" enabled="1" />
+    <Edge nodeIn="120" nodeOut="110" portIn="send" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="114" nodeOut="115" portIn="Enable" portOut="Enabled" enabled="1" />
+    <Edge nodeIn="114" nodeOut="115" portIn="InventoryOwnerId" portOut="InventoryId" enabled="1" />
+    <Edge nodeIn="114" nodeOut="115" portIn="send" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="216" nodeOut="116" portIn="InventoryId" portOut="InventoryId" enabled="1" />
+    <Edge nodeIn="216" nodeOut="116" portIn="ItemId" portOut="ItemId" enabled="1" />
+    <Edge nodeIn="216" nodeOut="116" portIn="Call" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="594" nodeOut="179" portIn="hide" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="190" nodeOut="184" portIn="show" portOut="StartAction" enabled="1" />
+    <Edge nodeIn="195" nodeOut="184" portIn="Array" portOut="Args" enabled="1" />
+    <Edge nodeIn="564" nodeOut="184" portIn="Get" portOut="StartAction" enabled="1" />
+    <Edge nodeIn="891" nodeOut="184" portIn="Get" portOut="StartAction" enabled="1" />
+    <Edge nodeIn="475" nodeOut="190" portIn="set" portOut="onShow" enabled="1" />
+    <Edge nodeIn="701" nodeOut="190" portIn="Enable" portOut="onShow" enabled="1" />
+    <Edge nodeIn="894" nodeOut="190" portIn="in" portOut="onShow" enabled="1" />
+    <Edge nodeIn="895" nodeOut="190" portIn="Get" portOut="onShow" enabled="1" />
+    <Edge nodeIn="897" nodeOut="190" portIn="Get" portOut="onShow" enabled="1" />
+    <Edge nodeIn="695" nodeOut="194" portIn="send" portOut="OnCall" enabled="1" />
+    <Edge nodeIn="194" nodeOut="195" portIn="ModeId" portOut="Val1" enabled="1" />
+    <Edge nodeIn="194" nodeOut="195" portIn="InventoryId" portOut="Val2" enabled="1" />
+    <Edge nodeIn="194" nodeOut="195" portIn="SelectedId" portOut="Val3" enabled="1" />
+    <Edge nodeIn="194" nodeOut="195" portIn="PreselectedItemId" portOut="Val4" enabled="1" />
+    <Edge nodeIn="571" nodeOut="195" portIn="A" portOut="Val1" enabled="1" />
+    <Edge nodeIn="578" nodeOut="195" portIn="A" portOut="Val1" enabled="1" />
+    <Edge nodeIn="603" nodeOut="195" portIn="Array" portOut="LeftOver" enabled="1" />
+    <Edge nodeIn="682" nodeOut="195" portIn="A" portOut="Val1" enabled="1" />
+    <Edge nodeIn="562" nodeOut="198" portIn="send" portOut="onHide" enabled="1" />
+    <Edge nodeIn="613" nodeOut="206" portIn="Call" portOut="OnSet" enabled="1" />
+    <Edge nodeIn="218" nodeOut="217" portIn="Value" portOut="Array" enabled="1" />
+    <Edge nodeIn="218" nodeOut="217" portIn="Set" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="608" nodeOut="217" portIn="InventoryId" portOut="InventoryIdx" enabled="1" />
+    <Edge nodeIn="608" nodeOut="218" portIn="Call" portOut="OnSet" enabled="1" />
+    <Edge nodeIn="235" nodeOut="234" portIn="Count" portOut="Count" enabled="1" />
+    <Edge nodeIn="235" nodeOut="234" portIn="FromId" portOut="FromId" enabled="1" />
+    <Edge nodeIn="235" nodeOut="234" portIn="ItemId" portOut="ItemId" enabled="1" />
+    <Edge nodeIn="235" nodeOut="234" portIn="ToId" portOut="ToId" enabled="1" />
+    <Edge nodeIn="235" nodeOut="234" portIn="send" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="237" nodeOut="236" portIn="Equip" portOut="Equip" enabled="1" />
+    <Edge nodeIn="237" nodeOut="236" portIn="ItemId" portOut="ItemId" enabled="1" />
+    <Edge nodeIn="237" nodeOut="236" portIn="Preview" portOut="Preview" enabled="1" />
+    <Edge nodeIn="237" nodeOut="236" portIn="send" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="599" nodeOut="501" portIn="audioTrigger_PlayTrigger" portOut="Event" enabled="1" />
+    <Edge nodeIn="599" nodeOut="501" portIn="Play" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="601" nodeOut="521" portIn="Controls" portOut="KeyNames" enabled="1" />
+    <Edge nodeIn="601" nodeOut="521" portIn="QueryId" portOut="RequestId" enabled="1" />
+    <Edge nodeIn="601" nodeOut="521" portIn="Actions" portOut="actions" enabled="1" />
+    <Edge nodeIn="601" nodeOut="521" portIn="Call" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="113" nodeOut="559" portIn="InventoryId" portOut="InventoryId" enabled="1" />
+    <Edge nodeIn="113" nodeOut="559" portIn="ItemId" portOut="ItemId" enabled="1" />
+    <Edge nodeIn="113" nodeOut="559" portIn="Call" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="842" nodeOut="562" portIn="in" portOut="OnEvent" enabled="1" />
+    <Edge nodeIn="194" nodeOut="564" portIn="InputId" portOut="CurValue" enabled="1" />
+    <Edge nodeIn="182" nodeOut="571" portIn="Start" portOut="true" enabled="1" />
+    <Edge nodeIn="183" nodeOut="578" portIn="Start" portOut="true" enabled="1" />
+    <Edge nodeIn="580" nodeOut="581" portIn="send" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="592" nodeOut="590" portIn="Condition" portOut="Show" enabled="1" />
+    <Edge nodeIn="592" nodeOut="590" portIn="In" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="297" nodeOut="592" portIn="Disable" portOut="OnFalse" enabled="1" />
+    <Edge nodeIn="297" nodeOut="592" portIn="Enable" portOut="OnTrue" enabled="1" />
+    <Edge nodeIn="597" nodeOut="598" portIn="requestHide" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="520" nodeOut="600" portIn="actions" portOut="ButtonCodeArr" enabled="1" />
+    <Edge nodeIn="520" nodeOut="600" portIn="RequestId" portOut="QueryId" enabled="1" />
+    <Edge nodeIn="520" nodeOut="600" portIn="send" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="194" nodeOut="603" portIn="PlayerId" portOut="Val1" enabled="1" />
+    <Edge nodeIn="194" nodeOut="603" portIn="PlayerDummyId" portOut="Val2" enabled="1" />
+    <Edge nodeIn="194" nodeOut="603" portIn="OtherId" portOut="Val3" enabled="1" />
+    <Edge nodeIn="194" nodeOut="603" portIn="OtherDummyId" portOut="Val4" enabled="1" />
+    <Edge nodeIn="893" nodeOut="603" portIn="Array" portOut="LeftOver" enabled="1" />
+    <Edge nodeIn="121" nodeOut="604" portIn="Amount" portOut="Amount" enabled="1" />
+    <Edge nodeIn="121" nodeOut="604" portIn="BodyPartId" portOut="BodyPartId" enabled="1" />
+    <Edge nodeIn="121" nodeOut="604" portIn="InventoryOwnerId" portOut="InventoryId" enabled="1" />
+    <Edge nodeIn="121" nodeOut="604" portIn="ItemId" portOut="ItemId" enabled="1" />
+    <Edge nodeIn="121" nodeOut="604" portIn="send" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="607" nodeOut="606" portIn="InventoryOwnerId" portOut="InventoryId" enabled="1" />
+    <Edge nodeIn="607" nodeOut="606" portIn="ItemIds" portOut="ItemsId" enabled="1" />
+    <Edge nodeIn="607" nodeOut="606" portIn="send" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="605" nodeOut="609" portIn="InventoryId" portOut="InventoryId" enabled="1" />
+    <Edge nodeIn="610" nodeOut="609" portIn="Value" portOut="Array" enabled="1" />
+    <Edge nodeIn="610" nodeOut="609" portIn="Set" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="605" nodeOut="610" portIn="Call" portOut="OnSet" enabled="1" />
+    <Edge nodeIn="612" nodeOut="611" portIn="InventoryOwnerId" portOut="InventoryId" enabled="1" />
+    <Edge nodeIn="612" nodeOut="611" portIn="ItemIds" portOut="ItemsId" enabled="1" />
+    <Edge nodeIn="612" nodeOut="611" portIn="send" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="206" nodeOut="614" portIn="Value" portOut="Array" enabled="1" />
+    <Edge nodeIn="206" nodeOut="614" portIn="Set" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="613" nodeOut="614" portIn="InventoryId" portOut="InventoryId" enabled="1" />
+    <Edge nodeIn="616" nodeOut="615" portIn="send" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="616" nodeOut="615" portIn="SourceInventoryId" portOut="sourceInv" enabled="1" />
+    <Edge nodeIn="616" nodeOut="615" portIn="SourceItemId" portOut="sourceItemId" enabled="1" />
+    <Edge nodeIn="616" nodeOut="615" portIn="TargetInventoryId" portOut="targetInv" enabled="1" />
+    <Edge nodeIn="616" nodeOut="615" portIn="TargetItemId" portOut="targetItemId" enabled="1" />
+    <Edge nodeIn="661" nodeOut="662" portIn="IconId" portOut="IconId" enabled="1" />
+    <Edge nodeIn="661" nodeOut="662" portIn="Name" portOut="Name" enabled="1" />
+    <Edge nodeIn="661" nodeOut="662" portIn="subClass" portOut="Parent" enabled="1" />
+    <Edge nodeIn="661" nodeOut="662" portIn="reputation" portOut="Reputation" enabled="1" />
+    <Edge nodeIn="661" nodeOut="662" portIn="uiInfo" portOut="UIInfo" enabled="1" />
+    <Edge nodeIn="661" nodeOut="662" portIn="uiName" portOut="UIName" enabled="1" />
+    <Edge nodeIn="661" nodeOut="662" portIn="wanted" portOut="WantedLevel" enabled="1" />
+    <Edge nodeIn="661" nodeOut="662" portIn="labelX" portOut="X" enabled="1" />
+    <Edge nodeIn="661" nodeOut="662" portIn="labelY" portOut="Y" enabled="1" />
+    <Edge nodeIn="661" nodeOut="662" portIn="Call" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="664" nodeOut="663" portIn="send" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="667" nodeOut="666" portIn="Msg" portOut="Message" enabled="1" />
+    <Edge nodeIn="667" nodeOut="666" portIn="Call" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="683" nodeOut="682" portIn="Start" portOut="true" enabled="1" />
+    <Edge nodeIn="684" nodeOut="685" portIn="send" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="684" nodeOut="685" portIn="SourceInventoryId" portOut="sourceInv" enabled="1" />
+    <Edge nodeIn="684" nodeOut="685" portIn="SourceItemId" portOut="sourceItemId" enabled="1" />
+    <Edge nodeIn="684" nodeOut="685" portIn="TargetInventoryId" portOut="targetInv" enabled="1" />
+    <Edge nodeIn="688" nodeOut="690" portIn="sourceInv" portOut="InventoryId" enabled="1" />
+    <Edge nodeIn="688" nodeOut="690" portIn="sourceItemId" portOut="ItemId" enabled="1" />
+    <Edge nodeIn="691" nodeOut="690" portIn="Value" portOut="Array" enabled="1" />
+    <Edge nodeIn="691" nodeOut="690" portIn="Set" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="688" nodeOut="691" portIn="Call" portOut="OnSet" enabled="1" />
+    <Edge nodeIn="694" nodeOut="693" portIn="send" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="697" nodeOut="696" portIn="array" portOut="Details" enabled="1" />
+    <Edge nodeIn="697" nodeOut="696" portIn="Call" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="310" nodeOut="699" portIn="Disable" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="698" nodeOut="699" portIn="Enable" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="310" nodeOut="700" portIn="Enable" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="698" nodeOut="700" portIn="Disable" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="702" nodeOut="841" portIn="InputId" portOut="InputDevice" enabled="1" />
+    <Edge nodeIn="702" nodeOut="841" portIn="Call" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="199" nodeOut="842" portIn="EndAction" portOut="out" enabled="1" />
+    <Edge nodeIn="875" nodeOut="856" portIn="Value" portOut="BuffedLevel" enabled="1" />
+    <Edge nodeIn="875" nodeOut="856" portIn="Call" portOut="Result" enabled="1" />
+    <Edge nodeIn="856" nodeOut="858" portIn="Trigger" portOut="Changed" enabled="1" />
+    <Edge nodeIn="856" nodeOut="858" portIn="entityId" portOut="EntityId" enabled="1" />
+    <Edge nodeIn="856" nodeOut="858" portIn="ValueName" portOut="ValueName" enabled="1" />
+    <Edge nodeIn="875" nodeOut="858" portIn="EntityId" portOut="EntityId" enabled="1" />
+    <Edge nodeIn="875" nodeOut="858" portIn="Stat" portOut="ValueName" enabled="1" />
+    <Edge nodeIn="858" nodeOut="877" portIn="Enabled" portOut="Enabled" enabled="1" />
+    <Edge nodeIn="858" nodeOut="877" portIn="entityId" portOut="EntityId" enabled="1" />
+    <Edge nodeIn="882" nodeOut="878" portIn="Value" portOut="BuffedLevel" enabled="1" />
+    <Edge nodeIn="882" nodeOut="878" portIn="Call" portOut="Result" enabled="1" />
+    <Edge nodeIn="878" nodeOut="880" portIn="Trigger" portOut="Changed" enabled="1" />
+    <Edge nodeIn="878" nodeOut="880" portIn="entityId" portOut="EntityId" enabled="1" />
+    <Edge nodeIn="878" nodeOut="880" portIn="ValueName" portOut="ValueName" enabled="1" />
+    <Edge nodeIn="882" nodeOut="880" portIn="EntityId" portOut="EntityId" enabled="1" />
+    <Edge nodeIn="882" nodeOut="880" portIn="Stat" portOut="ValueName" enabled="1" />
+    <Edge nodeIn="880" nodeOut="885" portIn="Enabled" portOut="Enabled" enabled="1" />
+    <Edge nodeIn="880" nodeOut="885" portIn="entityId" portOut="EntityId" enabled="1" />
+    <Edge nodeIn="889" nodeOut="888" portIn="Value" portOut="BuffedLevel" enabled="1" />
+    <Edge nodeIn="889" nodeOut="888" portIn="Call" portOut="Result" enabled="1" />
+    <Edge nodeIn="888" nodeOut="890" portIn="entityId" portOut="entityId" enabled="1" />
+    <Edge nodeIn="888" nodeOut="890" portIn="Trigger" portOut="onEvent" enabled="1" />
+    <Edge nodeIn="889" nodeOut="890" portIn="EntityId" portOut="entityId" enabled="1" />
+    <Edge nodeIn="892" nodeOut="891" portIn="Call" portOut="GameMode" enabled="1" />
+    <Edge nodeIn="892" nodeOut="891" portIn="Mode" portOut="GameMode" enabled="1" />
+    <Edge nodeIn="194" nodeOut="893" portIn="DogId" portOut="Val1" enabled="1" />
+    <Edge nodeIn="194" nodeOut="894" portIn="Call" portOut="out" enabled="1" />
+    <Edge nodeIn="896" nodeOut="895" portIn="Call" portOut="LevelId" enabled="1" />
+    <Edge nodeIn="896" nodeOut="895" portIn="Level" portOut="LevelId" enabled="1" />
+    <Edge nodeIn="898" nodeOut="897" portIn="Call" portOut="PlayerGender" enabled="1" />
+    <Edge nodeIn="898" nodeOut="897" portIn="Dude" portOut="PlayerGender" enabled="1" />
+      <Edge nodeIn="10001" nodeOut="609" portIn="Get" portOut="onEvent" enabled="1" />
+  </Edges>
+</Graph>

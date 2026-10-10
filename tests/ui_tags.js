@@ -1,0 +1,212 @@
+// Test actual methods without assuming that text getters return translated text.
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const source = fs.readFileSync(path.join(__dirname, '../src/UI/OutfitTags.as.inc'), 'utf8');
+const starts = [...source.matchAll(/^   function \w+\(/gm)].map(m => m.index);
+const methods = starts.map((start, i) => source.slice(start, starts[i + 1] ?? source.length).trim().replace(/^function (\w+)\(/, '$1:function('));
+let now = 1000;
+const root = {m_InventoryMode: 0, m_SelectedTab: 0};
+const context = vm.createContext({_root: root, getTimer: () => now});
+function field(text, width) {
+  const f = {text, _width: width, _height: 26, _x: 10, _y: 2, embedFonts: true, textColor: 123};
+  Object.defineProperty(f, 'textWidth', {get() {return (this.text === '@sword' ? 2 : this.text.length) * 8;}});
+  f.getTextFormat = () => ({font: 'NameFont', size: 24, align: 'left'});
+  f.setNewTextFormat = format => f.format = {...format};
+  f.setTextFormat = format => f.format = {...format};
+  return f;
+}
+function attach(row) {
+  row.tfName = field('@sword', 1000);
+  row.getNextHighestDepth = () => 1;
+  row.createTextField = name => {row[name] = field('', 100);}; // native AS2 returns void
+  row.createEmptyMovieClip = name => row[name] = {_parent: row};
+  return row;
+}
+function rootSurface(surface) {
+  surface.getNextHighestDepth = () => 1;
+  surface.createTextField = name => {surface[name] = field('', 1200);};
+  surface.createEmptyMovieClip = name => surface[name] = {_parent: surface,
+    removeMovieClip() {delete this._parent[name];}};
+  return surface;
+}
+const row = attach(vm.runInContext('({' + methods.join(',\n') + '})', context));
+const w = n => 'w' + n.toString(16).padStart(16, '0');
+row.data = {name: '@sword', itemId: w(1), slots: [w(1), w(2)], type: 3};
+root.m_FG_OutfitTags = [0, w(1), '[2][1]', w(2), '[10][2]'];
+row.qoRefreshOutfitName(true);
+assert.equal(row.tfName.text, '@sword', 'keep localization key untouched');
+assert.equal(row.qoNameTag.text, '[1][2][10]');
+assert.equal(row.qoNameTag.noTranslate, true);
+assert.equal(row.qoNameTag.embedFonts, row.tfName.embedFonts);
+assert.equal(row.qoNameTag.format.font, 'NameFont');
+row.qoRefreshOutfitName(true);
+assert.equal(row.qoNameTag.text, '[1][2][10]', 'no accumulated labels');
+root.m_FG_OutfitTags = [w(1), '[3]']; now += 200;
+row.qoRefreshOutfitName(false);
+assert.equal(row.qoNameTag.text, '[3]');
+root.m_FG_OutfitTags = []; now += 200;
+row.qoRefreshOutfitName(false);
+assert.equal(row.qoNameTag._visible, false);
+assert.equal(row.tfName._width, 1000, 'restore full name column after clear');
+root.m_FG_OutfitTags = [w(1), '[1]']; now += 200;
+root.m_SelectedTab = 2;
+row.qoRefreshOutfitName(false);
+assert.equal(row.qoNameTag._visible, false, 'horse excluded');
+root.m_InventoryMode = 2; root.m_SelectedTab = 1;
+row.qoRefreshOutfitName(false);
+assert.equal(row.qoNameTag._visible, false, 'container excluded');
+root.m_InventoryMode = 6;
+row.qoRefreshOutfitName(false);
+assert.equal(row.qoNameTag.text, '[1]', 'shop sell');
+root.m_SelectedTab = 2;
+row.qoRefreshOutfitName(false);
+assert.equal(row.qoNameTag.text, '[1]', 'selling basket');
+row.data.type = 2;
+row.qoRefreshOutfitName(false);
+assert.equal(row.qoNameTag._visible, false, 'buying basket excluded');
+row.data.type = 3;
+root.m_InventoryMode = 11; root.m_SelectedTab = 0;
+row.qoRefreshOutfitName(false);
+assert.equal(row.qoNameTag.text, '[1]', 'repair player item');
+row.data.select = 1;
+row.qoRefreshOutfitName(true);
+assert.equal(row.qoNameTag.text, '[1]', 'selected repair item keeps its label');
+row.data = {name: '@sword', itemId: w(9), slots: [w(9)], type: 3};
+row.qoRefreshOutfitName(true);
+assert.equal(row.qoNameTag._visible, false, 'untagged repair row stays unchanged');
+row.data = {name: '@sword', itemId: w(1), slots: [w(1)], type: 3};
+root.m_FG_OutfitTags = [w(1), '[1][4]']; now += 200;
+row.qoRefreshOutfitName(false);
+assert.equal(row.qoNameTag.text, '[1][4]', 'repair labels refresh with the array');
+root.m_FG_OutfitTags = []; now += 200;
+row.qoRefreshOutfitName(false);
+assert.equal(row.qoNameTag._visible, false, 'cleaning an outfit clears repair labels');
+root.m_FG_OutfitTags = [w(1), '[1]']; now += 200;
+root.m_InventoryMode = 6; root.m_SelectedTab = 2;
+row.tfName = field('A very long item name that cannot fit', 100);
+row.qoRefreshOutfitName(true);
+assert.equal(row.tfName.text, 'A very long item name that cannot fit');
+assert.ok(row.qoNameTag._x + row.qoNameTag._width <= row.tfName._x + 100, 'suffix stays inside name column');
+assert.ok(row.tfName._width > 0);
+row.data.heading = true;
+row.qoRefreshOutfitName(true);
+assert.equal(row.qoNameTag._visible, false, 'clear recycled category header');
+assert.equal(row.tfName._width, 100);
+
+// Replay an equipped player's row and shared item identity from the native
+// qo_tagtest log that passed QO5. Normal mode must use outfit slots, not A=N.
+root.m_InventoryMode = 0; root.m_SelectedTab = 0;
+root.m_FG_OutfitTags = ['w0200000000012812', '[10]', 'w0200000000002190', '[1][3][4][5]'];
+now += 200;
+row.tfName = field('@ui_nm_pants_001_miparty_03_C2', 1000);
+row.data = {name: row.tfName.text, slots: ['w0200000000012812'], type: 1, flags: 262161};
+row.qoRefreshOutfitName(true);
+assert.equal(row.qoNameTag.text, '[10]');
+row.data.slots = ['w0200000000002190', 'w0200000000012812'];
+row.qoRefreshOutfitName(true);
+assert.equal(row.qoNameTag.text, '[1][3][4][5][10]');
+assert.ok(!row.qoNameTag.text.includes('QO5'), 'no fixed marker in the real label path');
+row.data.slots = ['w0200000000005c6e'];
+row.qoRefreshOutfitName(true);
+assert.equal(row.qoNameTag._visible, false, 'untagged native keyring row stays unchanged');
+root.m_InventoryMode = 6; root.m_SelectedTab = 0;
+row.data.slots = ['w0200000000002190'];
+row.qoRefreshOutfitName(true);
+assert.equal(row.qoNameTag._visible, false, 'shop buying page never labels store items');
+
+// Execute the generated root-frame wrapper rather than a hand-written stand-in.
+const prototype = {setData(data) {this.data = data; this.tfName.text = data ? data.name : ''; this.calls = (this.calls || 0) + 1;}};
+const applyPrototype = {setData(data) {this.data = data; this.tfName.text = data ? data.name : ''; this.calls = (this.calls || 0) + 1;}};
+const hookRoot = rootSurface({m_InventoryMode: 0, m_SelectedTab: 0, m_FG_OutfitTags: [w(1), '[4]']});
+const hookContext = vm.createContext({_root: hookRoot, _global: {InventoryItemRenderer: {prototype}, ApplyItemRenderer: {prototype: applyPrototype}}, getTimer: () => now});
+const bridgeSource = fs.readFileSync(path.join(__dirname, '../build/ui/hook/InitBridge.as'), 'utf8');
+vm.runInContext(bridgeSource, hookContext);
+assert.equal(hookRoot.m_FG_OutfitTags.length, 0, 'native bridge must create a real array before writing');
+hookRoot.m_FG_OutfitTags = [w(1), '[4]'];
+vm.runInContext(fs.readFileSync(path.join(__dirname, '../build/ui/hook/scripts/frame_1/DoAction.as'), 'utf8'), hookContext);
+assert.match(hookRoot.qoHookState, /installed; original=function/);
+let watcherCount = 0;
+const instance = attach(Object.create(prototype));
+instance.createEmptyMovieClip = name => {watcherCount++; return instance[name] = {_parent: instance};};
+instance.setData({name: '@sword', slots: [w(1)], type: 3});
+assert.equal(instance.tfName.text, '@sword');
+assert.equal(instance.qoNameTag.text, '[4]');
+assert.match(hookRoot.qoHookState, /label-painted/);
+instance.setData({name: '@sword', slots: [w(1)], type: 3});
+assert.equal(instance.calls, 2);
+assert.equal(watcherCount, 1);
+hookRoot.m_FG_OutfitTags = []; now += 200;
+instance.qoTagWatcher.onEnterFrame();
+assert.equal(instance.qoNameTag._visible, false);
+// Repair kits use ApplyItemRenderer/ApplyDialog with real itemId and slots.
+hookRoot.m_PlayerInventoryIdx = w(100);
+hookRoot.m_Application = {GetInventoryId() {return w(100);}};
+hookRoot.m_FG_OutfitTags = [w(1), '[2][4]']; now += 200;
+const applyRow = attach(Object.create(applyPrototype));
+applyRow.setData({name: '@armor', itemId: w(1), slots: [w(1)], enable: true});
+assert.equal(applyRow.tfName.text, '@armor', 'repair kit keeps the localization key');
+assert.equal(applyRow.qoNameTag.text, '[2][4]', 'repair kit target is labeled');
+applyRow.setData({name: '@armor', itemId: w(1), slots: [w(1)], enable: false});
+assert.equal(applyRow.qoNameTag.text, '[2][4]', 'disabled repair target keeps its label');
+applyRow.setData({name: '@armor', itemId: w(1)});
+assert.equal(applyRow.qoNameTag.text, '[2][4]', 'repair dialog itemId fallback');
+hookRoot.m_FG_OutfitTags = []; now += 200;
+applyRow.qoTagWatcher.onEnterFrame();
+assert.equal(applyRow.qoNameTag._visible, false, 'clean refresh clears repair-kit label');
+hookRoot.m_FG_OutfitTags = [w(1), '[4]']; now += 200;
+applyRow.setData({name: '@armor', itemId: w(9), slots: [w(9)]});
+assert.equal(applyRow.qoNameTag._visible, false, 'recycled untagged repair target');
+hookRoot.m_Application = {GetInventoryId() {return w(200);}};
+applyRow.setData({name: '@armor', itemId: w(1), slots: [w(1)]});
+assert.equal(applyRow.qoNameTag._visible, false, 'horse application is excluded');
+hookRoot.m_Application = null;
+applyRow.qoTagWatcher.onEnterFrame();
+assert.equal(applyRow.qoNameTag._visible, false, 'closed repair dialog stays clear');
+applyRow.setData(null);
+assert.equal(applyRow.tfName.text, '');
+instance.setData(null);
+assert.equal(instance.tfName.text, '');
+assert.equal(instance.qoNameTag._visible, false);
+// A late class definition must be wrapped once and rows already on screen
+// must gain watchers without waiting for another native setData call.
+const nativeFrame = () => {};
+const lazyRoot = rootSurface({m_InventoryMode: 0, m_SelectedTab: 0, onEnterFrame: nativeFrame,
+  getNextHighestDepth: () => 1,
+  createEmptyMovieClip(name) {
+    return this[name] = {_parent: this, removeMovieClip() {delete this._parent[name];}};
+  }});
+const lazyGlobals = {};
+const lazyContext = vm.createContext({_root: lazyRoot, _global: lazyGlobals, getTimer: () => now});
+vm.runInContext(bridgeSource, lazyContext);
+lazyRoot.m_FG_OutfitTags = [w(1), '[5]'];
+vm.runInContext(fs.readFileSync(path.join(__dirname, '../build/ui/hook/scripts/frame_1/DoAction.as'), 'utf8'), lazyContext);
+assert.match(lazyRoot.qoHookState, /waiting-for-renderer/);
+const latePrototype = {setData(data) {this.data = data; this.tfName.text = data ? data.name : '';}};
+lazyGlobals.InventoryItemRenderer = {prototype: latePrototype};
+const visibleRow = attach(Object.create(latePrototype));
+const panel = lazyRoot.panel = {_parent: lazyRoot};
+panel.row = visibleRow; visibleRow._parent = panel;
+visibleRow.setData({name: '@sword', slots: [w(1)], type: 3});
+lazyRoot.qoBootWatcher.onEnterFrame();
+assert.equal(visibleRow.qoNameTag.text, '[5]');
+assert.ok(lazyRoot.qoBootWatcher, 'keep bootstrap until repair-kit renderer is ready');
+const lateApplyPrototype = {setData(data) {this.data = data; this.tfName.text = data ? data.name : '';}};
+lazyGlobals.ApplyItemRenderer = {prototype: lateApplyPrototype};
+lazyRoot.m_PlayerInventoryIdx = w(100);
+lazyRoot.m_Application = {GetInventoryId() {return w(100);}};
+const visibleApply = attach(Object.create(lateApplyPrototype));
+panel.applyRow = visibleApply; visibleApply._parent = panel;
+visibleApply.setData({name: '@armor', itemId: w(1), slots: [w(1)]});
+now += 200;
+lazyRoot.qoBootWatcher.onEnterFrame();
+assert.equal(visibleApply.qoNameTag.text, '[5]', 'already visible repair target gets its hook');
+assert.equal(lazyRoot.qoBootWatcher, undefined, 'remove bootstrap after installation');
+assert.equal(lazyRoot.onEnterFrame, nativeFrame, 'keep native root callback');
+const wrapped = latePrototype.setData;
+const applyWrapped = lateApplyPrototype.setData;
+lazyRoot.qoTryInstallHook();
+assert.equal(latePrototype.setData, wrapped, 'do not wrap a second time');
+assert.equal(lateApplyPrototype.setData, applyWrapped, 'do not wrap repair renderer twice');
+console.log('Bridge init, delayed hook, visible rows and separate-label behavior passed (native visual POC still required).');

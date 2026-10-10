@@ -1,6 +1,8 @@
 param(
-  [string]$GamePath = 'D:\Program Files\steam\steamapps\common\KingdomComeDeliverance',
-  [string]$Variant = 'standard'
+  [Parameter(Position = 0)]
+  [string]$Variant = 'standard',
+  [switch]$WarningOnly,
+  [string]$GamePath = 'D:\Program Files\steam\steamapps\common\KingdomComeDeliverance'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -16,8 +18,13 @@ $variantConfigPath = Join-Path $variantRoot 'variant.psd1'
 $actionsPath = Join-Path $variantRoot 'profile-actions.xml'
 foreach ($requiredPath in @($variantConfigPath, $actionsPath)) {
   if (-not (Test-Path -LiteralPath $requiredPath)) {
-    throw "Unknown or incomplete variant '$Variant': $requiredPath"
+    $available = @(Get-ChildItem -LiteralPath (Join-Path $root 'variants') -Directory -ErrorAction SilentlyContinue |
+      Select-Object -ExpandProperty Name)
+    throw "Unknown or incomplete variant '$Variant'. Available variants: $($available -join ', '). Usage: .\build.ps1 <variant> [-GamePath <path>]"
   }
+}
+if (-not (Test-Path -LiteralPath $GamePath -PathType Container)) {
+  throw "Game path does not exist: $GamePath. The first positional argument is the variant name; use -GamePath to point at the game install."
 }
 $variantConfig = & ([scriptblock]::Create((Get-Content -LiteralPath $variantConfigPath -Raw -Encoding UTF8)))
 if ($variantConfig -isnot [hashtable]) {
@@ -34,6 +41,7 @@ if ($variantConfig.Id -ne $Variant) {
 
 $sourceProfilePak = Join-Path $GamePath 'Mods\Quicksave\Data\Data.pak'
 $buildRoot = Join-Path $root "build\$Variant"
+if ($WarningOnly) { $buildRoot = Join-Path $root "build\recovery\$Variant" }
 $staging = Join-Path $buildRoot 'zzz_QuickOutfit'
 $dataRoot = Join-Path $staging 'Data'
 $pakRoot = Join-Path $buildRoot 'pak-root'
@@ -41,20 +49,48 @@ $pakPath = Join-Path $dataRoot 'QuickOutfit.pak'
 $zipPath = Join-Path $dataRoot 'QuickOutfit.zip'
 $releaseZipPath = Join-Path $root "build\Quick Outfit Presets V$version - $($variantConfig.Id).zip"
 
+if ($WarningOnly) {
+  $releaseZipPath = Join-Path $buildRoot "Quick Outfit V$version - $Variant - UI Recovery.zip"
+}
+
 if (-not (Test-Path -LiteralPath $sourceProfilePak)) {
   throw "A complete defaultProfile.xml source was not found at: $sourceProfilePak"
 }
 
-Remove-Item -LiteralPath $staging -Recurse -Force -ErrorAction SilentlyContinue
-Remove-Item -LiteralPath $pakRoot -Recurse -Force -ErrorAction SilentlyContinue
+foreach ($target in @($staging, $pakRoot)) {
+  $resolvedTarget = [IO.Path]::GetFullPath($target)
+  $allowedRoot = [IO.Path]::GetFullPath((Join-Path $root 'build')) + [IO.Path]::DirectorySeparatorChar
+  if (-not $resolvedTarget.StartsWith($allowedRoot, [StringComparison]::OrdinalIgnoreCase)) {
+    throw "Refusing to remove path outside repository build directory: $resolvedTarget"
+  }
+  Remove-Item -LiteralPath $resolvedTarget -Recurse -Force -ErrorAction SilentlyContinue
+}
 New-Item -ItemType Directory -Path (Join-Path $pakRoot 'Scripts\Startup') -Force | Out-Null
 New-Item -ItemType Directory -Path (Join-Path $pakRoot 'Libs\Config') -Force | Out-Null
 New-Item -ItemType Directory -Path $dataRoot -Force | Out-Null
 
 Copy-Item -LiteralPath (Join-Path $root 'src\Scripts\Startup\quick_outfit.lua') -Destination (Join-Path $pakRoot 'Scripts\Startup\quick_outfit.lua')
 Copy-Item -LiteralPath (Join-Path $root 'mod.manifest') -Destination (Join-Path $staging 'mod.manifest')
-Copy-Item -LiteralPath (Join-Path $root 'README_zh-CN.txt') -Destination (Join-Path $staging 'README_zh-CN.txt')
-Copy-Item -LiteralPath (Join-Path $root 'README_EN.txt') -Destination (Join-Path $staging 'README_EN.txt')
+Copy-Item -LiteralPath (Join-Path $root 'README_Nexus.txt') -Destination (Join-Path $staging 'README_Nexus.txt')
+
+if (-not $WarningOnly) {
+  foreach ($relativePath in @(
+    'Libs\UI\Inventory.gfx',
+    'Libs\UI\UIElements\Inventory.xml',
+    'Libs\UI\UIActions\IGM_Inventory.xml'
+)) {
+    $source = Join-Path $root "src\$relativePath"
+    if (-not (Test-Path -LiteralPath $source -PathType Leaf)) {
+      throw "Outfit-tag UI file missing: $source."
+    }
+    $destination = Join-Path $pakRoot $relativePath
+    New-Item -ItemType Directory -Path (Split-Path -Parent $destination) -Force | Out-Null
+    Copy-Item -LiteralPath $source -Destination $destination
+  }
+}
+if ($WarningOnly) {
+  [IO.File]::WriteAllText((Join-Path $staging 'UI_RECOVERY.txt'), "UI recovery build: no Inventory.gfx or Inventory UI XML overrides. Outfit switching and bag-presence logs remain available. Visual outfit labels are disabled. Exit the game and replace the existing zzz_QuickOutfit folder with this one; then restart the game.", [Text.UTF8Encoding]::new($false))
+}
 
 $replacements = @{
   '@VERSION@' = $version
@@ -66,8 +102,7 @@ $replacements = @{
 foreach ($templatePath in @(
   (Join-Path $pakRoot 'Scripts\Startup\quick_outfit.lua'),
   (Join-Path $staging 'mod.manifest'),
-  (Join-Path $staging 'README_zh-CN.txt'),
-  (Join-Path $staging 'README_EN.txt')
+  (Join-Path $staging 'README_Nexus.txt')
 )) {
   $template = Get-Content -LiteralPath $templatePath -Raw -Encoding UTF8
   foreach ($token in $replacements.Keys) {
