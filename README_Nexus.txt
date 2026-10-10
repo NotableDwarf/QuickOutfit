@@ -1,5 +1,5 @@
 [b][size=4]Description[/size][/b]
-Quick Outfit Presets @VERSION@ lets you save and switch equipment presets in Kingdom Come: Deliverance. It provides ten preset slots and displays the corresponding slot numbers after item names in the inventory.
+Quick Outfit Presets lets you save and switch equipment presets in Kingdom Come: Deliverance. It provides ten preset slots and displays the corresponding slot numbers after item names in the inventory.
 
 Two hotkey variants are available. Install [b]only one[/b] Quick Outfit variant at a time: both use the same console commands and save data.
 
@@ -39,7 +39,7 @@ Unzip the selected package and copy its zzz_QuickOutfit folder into the game's M
   3. Switching first unequips current gear, then equips the items saved in the preset. It never creates, duplicates, or deletes items. Due to limitations in how the mod works, switching may equip a different item of the same type with a different durability level.
   4. This mod's defaultProfile.xml preserves F5 for the Quick Save Mod. Quick Save must load before Quick Outfit; otherwise, it may overwrite this mod's key configuration. When the game loads mods alphabetically by folder name, zzz_QuickOutfit usually loads later. Other mods that replace defaultProfile.xml may also cause keybinding conflicts.
   5. On some laptops, F1-F12 are multimedia keys. If the game does not receive the function key, hold Fn while pressing the corresponding function key.
-  6. When reporting a problem, run qo_debug and submit an Issue on [url=[url=https://github.com/BernardYan2357/QuickOutfit]GitHub[/url] with the kcd.log attached.
+  6. When reporting a problem, run qo_debug and submit an Issue on [url=https://github.com/BernardYan2357/QuickOutfit]GitHub[/url] with the kcd.log attached.
   7. After saving an outfit, its items show slot numbers such as [1] or [2] after their names. If an item belongs to multiple outfits, the labels are combined as [1][2]. Labels appear in the player inventory, selling page, selling basket, merchant repair list, and repair-kit item selection dialog. Horse inventories, ordinary containers, and shop purchase lists do not show labels. Labels are visual reminders only and do not prevent dropping or selling items.
   8. Version 2.0.0 adds UI elements and may conflict with other mods that modify Inventory.gfx or its XML files. If you encounter a conflict, download version 1.1.1.
 
