@@ -43,7 +43,7 @@ Unzip the selected package and copy its zzz_QuickOutfit folder into the game's M
   7. After saving an outfit, its items show slot numbers such as [1] or [2] after their names. If an item belongs to multiple outfits, the labels are combined as [1][2]. Labels appear in the player inventory, selling page, selling basket, merchant repair list, and repair-kit item selection dialog. Horse inventories, ordinary containers, and shop purchase lists do not show labels. Labels are visual reminders only and do not prevent dropping or selling items.
   8. Version 2.0.0 adds UI elements and may conflict with other mods that modify Inventory.gfx or its XML files. If you encounter a conflict, download version 1.1.1.
 
-Enjoying my mods? Each mod takes time and effort to create. If you would like to support my work and help me create more, you can do so on [url=https://afdian.com/a/muyun2357]Afdian[/url]. Thank you!
+Enjoying my mods? Creating mods takes a lot of time and care. If you want, you can support my work on [url=https://app.unifans.io/c/colorlessgreen]UniFans[/url].
 
 [b][size=4]描述[/size][/b]
 Quick Outfit Presets 可在《天国：拯救》中保存并切换装备预设，提供十个预设装备槽位，并在物品栏物品名称后显示对应的槽位编号。
