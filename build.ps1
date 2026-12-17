@@ -52,6 +52,7 @@ New-Item -ItemType Directory -Path (Join-Path $pakRoot 'Libs\Config') -Force | O
 New-Item -ItemType Directory -Path $dataRoot -Force | Out-Null
 
 Copy-Item -LiteralPath (Join-Path $root 'src\Scripts\Startup\quick_outfit.lua') -Destination (Join-Path $pakRoot 'Scripts\Startup\quick_outfit.lua')
+Copy-Item -LiteralPath (Join-Path $root 'src\Scripts\Startup\set_marker.lua') -Destination (Join-Path $pakRoot 'Scripts\Startup\set_marker.lua')
 Copy-Item -LiteralPath (Join-Path $root 'mod.manifest') -Destination (Join-Path $staging 'mod.manifest')
 Copy-Item -LiteralPath (Join-Path $root 'README_zh-CN.txt') -Destination (Join-Path $staging 'README_zh-CN.txt')
 Copy-Item -LiteralPath (Join-Path $root 'README_EN.txt') -Destination (Join-Path $staging 'README_EN.txt')
